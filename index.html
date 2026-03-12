@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ch.1 Geometrical Optics - Full Lecture Slides</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+Pro:wght@300;400;600&family=Fira+Code:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* CORE DESIGN SYSTEM */
+        :root {
+            --primary: #0F172A; /* Deep Navy */
+            --accent: #B45309;  /* Amber/Gold */
+            --bg: #F8FAFC;      /* Soft White */
+            --text-main: #334155;
+            --text-bold: #0F172A;
+            --notes-bg: #FFFFFF;
+        }
+
+        * { box-sizing: border-box; }
+        body { 
+            margin: 0; 
+            padding: 40px 0; 
+            background-color: #CBD5E1; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 50px; 
+            font-family: 'Source Sans Pro', sans-serif; 
+        }
+
+        .slide-container {
+            width: 1280px; 
+            height: 720px;
+            background-color: var(--bg);
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            position: relative; 
+            overflow: hidden;
+            display: flex; 
+            flex-direction: column;
+            padding: 60px;
+            flex-shrink: 0;
+            page-break-after: always;
+        }
+
+        /* DECORATIVE ELEMENTS */
+        .slide-container::before {
+            content: ''; position: absolute; top: 0; right: 0;
+            width: 400px; height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(180, 83, 9, 0.04));
+            z-index: 0; pointer-events: none;
+        }
+
+        .slide-container::after {
+            content: ''; position: absolute; bottom: 40px; left: 60px;
+            width: 120px; height: 4px; background-color: var(--accent);
+        }
+
+        /* TYPOGRAPHY */
+        h1 { font-family: 'Playfair Display', serif; font-size: 72px; color: var(--primary); margin: 0; line-height: 1.1; }
+        .slide-title { 
+            font-family: 'Playfair Display', serif; font-size: 42px; color: var(--primary); 
+            margin-bottom: 25px; text-align: left; width: 100%; border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        .slide-number { font-size: 18px; color: #94A3B8; font-family: sans-serif; }
+        
+        h3 { font-size: 26px; color: var(--accent); font-weight: 600; margin-top: 0; margin-bottom: 15px; }
+        p, li { font-size: 20px; line-height: 1.6; color: var(--text-main); }
+        strong { color: var(--text-bold); }
+
+        /* CONTENT AREAS */
+        .content-area { flex-grow: 1; display: flex; flex-direction: column; justify-content: start; width: 100%; z-index: 1; }
+        .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; width: 100%; height: 100%; }
+        
+        /* NOTE TAKING SPACE */
+        .notes-area {
+            position: absolute; bottom: 40px; right: 60px;
+            width: 380px; height: 130px;
+            border: 1px dashed #CBD5E1; border-radius: 8px;
+            background-color: var(--notes-bg); padding: 15px;
+            font-size: 14px; color: #94A3B8;
+            box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.05);
+        }
+        .notes-area::before { content: '강의 노트 (여백):'; font-weight: 600; display: block; margin-bottom: 8px; color: #64748B; }
+
+        /* IMAGES */
+        .image-placeholder { 
+            border-radius: 8px; 
+            overflow: hidden; 
+            border: 1px solid #E2E8F0; 
+            height: 100%; 
+            background: #F1F5F9; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #94A3B8;
+        }
+        .image-placeholder i { font-size: 64px; margin-bottom: 20px; opacity: 0.5; }
+
+        /* FORMULAS */
+        .formula-box { 
+            background: #F1F5F9; padding: 25px; border-radius: 12px; 
+            margin: 20px 0; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            border-left: 6px solid var(--accent);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        math { font-size: 24px; }
+
+        /* TABLES */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; background: white; border-radius: 8px; overflow: hidden; }
+        th { background: var(--primary); color: white; padding: 12px 15px; text-align: left; font-size: 16px; }
+        td { padding: 12px 15px; border-bottom: 1px solid #E2E8F0; font-size: 16px; color: var(--text-main); }
+        tr:last-child td { border-bottom: none; }
+
+        /* SECTION TITLE */
+        .section-title-layout { text-align: center; justify-content: center !important; }
+        .section-title-layout hr { width: 120px; border: 2px solid var(--accent); margin: 30px auto; }
+        .section-title-layout h2 { font-size: 64px; font-family: 'Playfair Display'; color: var(--primary); margin: 0; }
+
+        /* HIGHLIGHT & TILES */
+        .highlight-box { background: #FEF3C7; border: 1px solid #F59E0B; padding: 20px; border-radius: 10px; margin: 15px 0; color: #92400E; }
+        .tile { background: white; padding: 30px; border: 1px solid #E2E8F0; border-top: 5px solid var(--accent); border-radius: 8px; }
+        
+        .print-btn {
+            position: fixed; top: 20px; right: 20px; z-index: 100;
+            padding: 12px 24px; background: var(--primary); color: white;
+            border: none; border-radius: 50px; cursor: pointer; font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .print-btn:hover { background: #1E293B; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .print-btn, .scroll-hint { display: none; }
+            .slide-container { box-shadow: none; border: 1px solid #EEE; margin-bottom: 0; border-radius: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()"><i class="fa-solid fa-print"></i> PDF로 저장 / 인쇄</button>
+<div class="scroll-hint" style="color: var(--primary); font-weight: 600; margin-bottom: 10px;">↓ 아래로 스크롤하여 슬라이드를 확인하세요</div>
+
+<!-- SLIDE 1: TITLE -->
+<div class="slide-container">
+    <div style="height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+        <p style="text-transform: uppercase; letter-spacing: 5px; color: var(--accent); font-weight: 700; margin-bottom: 20px;">LECTURE 01</p>
+        <h1>기하 광학 (Geometrical Optics)</h1>
+        <p style="font-size: 30px; max-width: 900px; margin-top: 25px; color: var(--text-main); font-weight: 300;">
+            계산 광학 이미징 시스템의 설계와 분석을 위한 기초 이론
+        </p>
+        <div style="margin-top: 60px; padding: 20px; border-top: 1px solid #E2E8F0; min-width: 400px;">
+            <p style="color: var(--primary); font-weight: 600; font-size: 24px; margin: 0;">서울대학교 이승아 교수</p>
+            <p style="color: #64748B; margin-top: 10px;">Computational Optical Imaging Lab</p>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 2: INTRODUCTION -->
+<div class="slide-container">
+    <div class="slide-title">광선 광학의 기초 <span class="slide-number">02</span></div>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <h3>광선(Ray)이란?</h3>
+                <p>빛의 파동적 성질 중 간섭과 회절을 무시할 수 있을 때, 에너지의 흐름을 나타내는 직선 경로입니다.</p>
+                <div class="highlight-box">
+                    <strong>유효성 조건:</strong> 시스템의 크기 <em>L</em>이 빛의 파장 <em>λ</em>보다 매우 클 때 유효합니다.
+                </div>
+                <div class="formula-box">
+                    <math display="math">
+                        <mi>λ</mi><mo>→</mo><mn>0</mn><mtext> (Short-wavelength limit)</mtext>
+                    </math>
+                </div>
+            </div>
+            <div class="image-placeholder">
+                <i class="fa-solid fa-bolt-lightning"></i>
+                <p>[Image of Light Ray Propagation]<br>매질 경계에서의 광선 경로 시각화</p>
+            </div>
+        </div>
+    </div>
+    <div class="notes-area"></div>
+</div>
+
+<!-- SLIDE 3: FERMAT'S PRINCIPLE -->
+<div class="slide-container">
+    <div class="slide-title">페르마의 원리 <span class="slide-number">03</span></div>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <h3>최단 시간의 원리</h3>
+                <p>빛은 한 점에서 다른 점으로 이동할 때 <strong>광학적 경로 길이(OPL)</strong>가 최소(혹은 극값)가 되는 경로를 택합니다.</p>
+                <div class="formula-box">
+                    <math display="block">
+                        <mi>OPL</mi><mo>=</mo><msubsup><mo>∫</mo><msub><mi>P</mi><mn>1</mn></msub><msub><mi>P</mi><mn>2</mn></msub></msubsup><mi>n</mi><mo>(</mo><mi>s</mi><mo>)</mo><mi>ds</mi>
+                    </math>
+                </div>
+                <p>이 원리로부터 반사의 법칙과 굴절의 법칙(Snell's Law)이 유도됩니다.</p>
+            </div>
+            <div class="image-placeholder">
+                <i class="fa-solid fa-route"></i>
+                <p>[Image of Fermat's Principle]<br>최단 시간 경로와 굴절률의 관계</p>
+            </div>
+        </div>
+    </div>
+    <div class="notes-area"></div>
+</div>
+
+<!-- SLIDE 4: SPHERICAL REFRACTION -->
+<div class="slide-container">
+    <div class="slide-title">구면 굴절과 근축 근사 <span class="slide-number">04</span></div>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <h3>근축 근사 (Paraxial Approximation)</h3>
+                <p>광축에 매우 가까운 광선들을 고려하여 삼각함수를 선형화합니다.</p>
+                <ul>
+                    <li><math><mi>sin</mi><mi>θ</mi><mo>≈</mo><mi>θ</mi></math></li>
+                    <li><math><mi>tan</mi><mi>θ</mi><mo>≈</mo><mi>θ</mi></math></li>
+                    <li><math><mi>cos</mi><mi>θ</mi><mo>≈</mo><mn>1</mn></math></li>
+                </ul>
+                <div class="highlight-box">
+                    <strong>가우시안 굴절 공식:</strong>
+                    <math display="block" style="margin-top:10px;">
+                        <mfrac><msub><mi>n</mi><mn>1</mn></msub><msub><mi>s</mi><mi>o</mi></msub></mfrac><mo>+</mo><mfrac><msub><mi>n</mi><mn>2</mn></msub><msub><mi>s</mi><mi>i</mi></msub></mfrac><mo>=</mo><mfrac><mrow><msub><mi>n</mi><mn>2</mn></msub><mo>-</mo><msub><mi>n</mi><mn>1</mn></msub></mrow><mi>R</mi></mfrac>
+                    </math>
+                </div>
+            </div>
+            <div class="image-placeholder">
+                <i class="fa-solid fa-circle-dot"></i>
+                <p>[Image of Spherical Surface Refraction]<br>물체 거리 s_o, 상 거리 s_i, 곡률 반경 R</p>
+            </div>
+        </div>
+    </div>
+    <div class="notes-area"></div>
+</div>
+
+<!-- SLIDE 5: THIN LENS -->
+<div class="slide-container">
+    <div class="slide-title">얇은 렌즈 공식 <span class="slide-number">05</span></div>
+    <div class="content-area">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+            <div class="tile">
+                <h3>렌즈 제작자 공식</h3>
+                <p>렌즈의 형상과 굴절률로 초점 거리 결정</p>
+                <div class="formula-box">
+                    <math display="block">
+                        <mfrac><mn>1</mn><mi>f</mi></mfrac><mo>=</mo><mo>(</mo><mi>n</mi><mo>-</mo><mn>1</mn><mo>)</mo>
+                        <mfenced><mrow><mfrac><mn>1</mn><msub><mi>R</mi><mn>1</mn></msub></mfrac><mo>-</mo><mfrac><mn>1</mn><msub><mi>R</mi><mn>2</mn></msub></mfrac></mrow></mfenced>
+                    </math>
+                </div>
+            </div>
+            <div class="tile">
+                <h3>가우시안 렌즈 공식</h3>
+                <p>물체와 상의 위치 관계</p>
+                <div class="formula-box">
+                    <math display="block">
+                        <mfrac><mn>1</mn><msub><mi>s</mi><mi>o</mi></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>s</mi><mi>i</mi></msub></mfrac><mo>=</mo><mfrac><mn>1</mn><mi>f</mi></mfrac>
+                    </math>
+                </div>
+            </div>
+        </div>
+        <p style="margin-top: 30px;"><strong>배율 (Magnification):</strong> <math><mi>m</mi><mo>=</mo><mo>-</mo><msub><mi>s</mi><mi>i</mi></msub><mo>/</mo><msub><mi>s</mi><mi>o</mi></msub></math></p>
+    </div>
+    <div class="notes-area"></div>
+</div>
+
+<!-- SLIDE 6: IMAGING REGIMES TABLE -->
+<div class="slide-container">
+    <div class="slide-title">렌즈에 의한 결상 관계 <span class="slide-number">06</span></div>
+    <div class="content-area">
+        <table>
+            <thead>
+                <tr>
+                    <th>물체 위치 (s<sub>o</sub>)</th>
+                    <th>상의 위치 (s<sub>i</sub>)</th>
+                    <th>배율 (m)</th>
+                    <th>상의 성질</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>s<sub>o</sub> > 2f</td>
+                    <td>f < s<sub>i</sub> < 2f</td>
+                    <td>0 < |m| < 1</td>
+                    <td>축소된 실상, 도립</td>
+                </tr>
+                <tr>
+                    <td>s<sub>o</sub> = 2f</td>
+                    <td>s<sub>i</sub> = 2f</td>
+                    <td>|m| = 1</td>
+                    <td>등배 실상, 도립</td>
+                </tr>
+                <tr>
+                    <td>f < s<sub>o</sub> < 2f</td>
+                    <td>s<sub>i</sub> > 2f</td>
+                    <td>|m| > 1</td>
+                    <td>확대된 실상, 도립</td>
+                </tr>
+                <tr>
+                    <td>s<sub>o</sub> < f</td>
+                    <td>s<sub>i</sub> < 0 (반대편)</td>
+                    <td>|m| > 1</td>
+                    <td>확대된 허상, 정립</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="highlight-box" style="margin-top: 40px;">
+            <strong>핵심 정리:</strong> 물체가 초점(f)에 가까워질수록 상은 멀어지고 배율은 커집니다.
+        </div>
+    </div>
+    <div class="notes-area"></div>
+</div>
+
+<!-- SLIDE 7: STOPS AND PUPILS -->
+<div class="slide-container">
+    <div class="slide-title">조리개와 동공 (Stops & Pupils) <span class="slide-number">07</span></div>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <h3>개구 조리개 (Aperture Stop)</h3>
+                <p>시스템에 들어오는 빛의 <strong>양(각도)</strong>을 제한하는 물리적 요소입니다.</p>
+                <ul>
+                    <li><strong>입사동 (Entrance Pupil):</strong> 물체 쪽에서 본 조리개의 상</li>
+                    <li><strong>출사동 (Exit Pupil):</strong> 상 쪽에서 본 조리개의 상</li>
+                </ul>
+                <h3>F-number (f/#)</h3>
+                <div class="formula-box">
+                    <math><mi>f</mi><mo>/</mo><mo>#</mo><mo>=</mo><mi>f</mi><mo>/</mo><mi>D</mi></math>
+                </div>
+            </div>
+            <div class="image-placeholder">
+                <i class="fa-solid fa-eye"></i>
+                <p>[Image of Pupils and Stops]<br>광학계 내부의 조리개와 동공 위치</p>
+            </div>
+        </div>
+    </div>
+    <div class="notes-area"></div>
+</div>
+
+<!-- SLIDE 8: ABCD MATRIX SECTION -->
+<div class="slide-container section-title-layout">
+    <div class="content-area">
+        <hr>
+        <h2>ABCD 행렬 분석</h2>
+        <p>복잡한 광학 시스템을 체계적으로 분석하는 방법</p>
+    </div>
+</div>
+
+<!-- SLIDE 9: ABCD MATRIX INTRO -->
+<div class="slide-container">
+    <div class="slide-title">행렬 해석법의 기초 <span class="slide-number">09</span></div>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <h3>광선 벡터 (Ray Vector)</h3>
+                <p>광축으로부터의 높이(y)와 기울기(θ)로 정의합니다.</p>
+                <div class="formula-box">
+                    <math display="block">
+                        <mfenced open="[" close="]"><mtable><mtr><mtd><msub><mi>y</mi><mn>2</mn></msub></mtd></mtr><mtr><mtd><msub><mi>θ</mi><mn>2</mn></msub></mtd></mtr></mtable></mfenced>
+                        <mo>=</mo>
+                        <mfenced open="[" close="]"><mtable><mtr><mtd><mi>A</mi></mtd><mtd><mi>B</mi></mtd></mtr><mtr><mtd><mi>C</mi></mtd><mtd><mi>D</mi></mtd></mtr></mtable></mfenced>
+                        <mfenced open="[" close="]"><mtable><mtr><mtd><msub><mi>y</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd><msub><mi>θ</mi><mn>1</mn></msub></mtd></mtr></mtable></mfenced>
+                    </math>
+                </div>
+                <p>복합 광학계의 전체 행렬은 각 요소 행렬의 <strong>역순 곱</strong>으로 나타냅니다.</p>
+            </div>
+            <div class="image-placeholder">
+                <i class="fa-solid fa-table-cells"></i>
+                <p>[Image of Ray Matrix Definition]<br>입력 광선 r1과 출력 광선 r2의 관계</p>
+            </div>
+        </div>
+    </div>
+    <div class="notes-area"></div>
+</div>
+
+<!-- SLIDE 10: ELEMENT MATRICES -->
+<div class="slide-container">
+    <div class="slide-title">주요 요소의 ABCD 행렬 <span class="slide-number">10</span></div>
+    <div class="content-area">
+        <table>
+            <thead>
+                <tr>
+                    <th>광학 요소</th>
+                    <th>행렬 [A, B ; C, D]</th>
+                    <th>설명</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>공간 전파 (Distance d)</strong></td>
+                    <td>[ 1 , d ; 0 , 1 ]</td>
+                    <td>직선 이동, 각도 유지</td>
+                </tr>
+                <tr>
+                    <td><strong>얇은 렌즈 (Focal f)</strong></td>
+                    <td>[ 1 , 0 ; -1/f , 1 ]</td>
+                    <td>위치 유지, 각도 굴절</td>
+                </tr>
+                <tr>
+                    <td><strong>평면 굴절 (n1 → n2)</strong></td>
+                    <td>[ 1 , 0 ; 0 , n1/n2 ]</td>
+                    <td>스넬의 법칙 선형화</td>
+                </tr>
+                <tr>
+                    <td><strong>구면 굴절 (Curvature R)</strong></td>
+                    <td>[ 1, 0 ; (n1-n2)/Rn2, n1/n2 ]</td>
+                    <td>곡률에 의한 굴절 효과</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="notes-area"></div>
+</div>
+
+<!-- SLIDE 11: MATRIX MODELING ANALYSIS -->
+<div class="slide-container">
+    <div class="slide-title">행렬을 이용한 시스템 해석 <span class="slide-number">11</span></div>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <h3>결상 조건 (Imaging Condition)</h3>
+                <p>물체점의 모든 광선이 각도와 상관없이 한 상점으로 모여야 합니다.</p
